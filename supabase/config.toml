@@ -1,0 +1,6 @@
+project_id = "campusconnect-ai"
+
+[functions.ai-career-assistant]
+# CORS preflight (OPTIONS) passes through cleanly; index.ts strictly verifies
+# the student's Supabase JWT via supabase.auth.getUser() on every request.
+verify_jwt = false
