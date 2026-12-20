@@ -1,5 +1,10 @@
 const CACHE_NAME = 'campusconnect-ai-v1';
-const CORE_ASSETS = ['/', '/manifest.webmanifest', '/favicon.svg'];
+const APP_ROOT = new URL('./', self.registration.scope).href;
+const CORE_ASSETS = [
+  APP_ROOT,
+  new URL('manifest.webmanifest', APP_ROOT).href,
+  new URL('favicon.svg', APP_ROOT).href,
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
@@ -24,6 +29,8 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/')))
+      .catch(() =>
+        caches.match(event.request).then((cached) => cached || caches.match(APP_ROOT))
+      )
   );
 });

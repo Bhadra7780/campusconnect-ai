@@ -24,6 +24,19 @@ CampusConnect AI is an AI-powered career and technology platform built for colle
    npm run build
    ```
 
+## GitHub Pages Deployment
+
+The `main` branch is deployed automatically to GitHub Pages by `.github/workflows/deploy.yml`.
+The workflow can also be started manually from the repository's **Actions** tab. Enable GitHub
+Pages with **Settings → Pages → Build and deployment → GitHub Actions** before the first run.
+
+The published frontend runs in Demo Mode unless the live backend is configured. To enable it,
+add the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under
+**Settings → Secrets and variables → Actions → Variables**. Configure the Supabase database,
+authentication redirect URLs, and `ai-career-assistant` Edge Function by following
+[`CLOUD_SETUP_GUIDE.md`](CLOUD_SETUP_GUIDE.md); set `GEMINI_API_KEY` only as a Supabase server
+secret, never as a GitHub variable or frontend build value.
+
 ## Security Practices
 - Never commit `.env` files or API keys.
 - Private keys (`GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) belong only on server-side Supabase Edge Functions.
