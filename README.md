@@ -30,9 +30,10 @@ The `main` branch is deployed automatically to GitHub Pages by `.github/workflow
 The workflow can also be started manually from the repository's **Actions** tab. Enable GitHub
 Pages with **Settings → Pages → Build and deployment → GitHub Actions** before the first run.
 
-The published frontend runs in Demo Mode unless the live backend is configured. To enable it,
-add the repository Actions variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under
-**Settings → Secrets and variables → Actions → Variables**. Configure the Supabase database,
+The published frontend runs in Demo Mode unless the live backend is configured. Add public social
+links such as `VITE_LINKEDIN_URL` as repository Actions variables under **Settings → Secrets and
+variables → Actions → Variables**. To enable the live backend, also add `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY`. Configure the Supabase database,
 authentication redirect URLs, and `ai-career-assistant` Edge Function by following
 [`CLOUD_SETUP_GUIDE.md`](CLOUD_SETUP_GUIDE.md); set `GEMINI_API_KEY` only as a Supabase server
 secret, never as a GitHub variable or frontend build value.

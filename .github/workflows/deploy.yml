@@ -33,6 +33,7 @@ jobs:
           GITHUB_ACTIONS: true
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_LINKEDIN_URL: ${{ vars.VITE_LINKEDIN_URL }}
       - name: Prepare single-page app fallback
         run: cp dist/index.html dist/404.html
       - name: Configure GitHub Pages
