@@ -18,9 +18,9 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage'));
 const TermsPage = lazy(() => import('./pages/TermsPage'));
 
 function EntryRoute() {
-  const { isAuthenticated, loading } = useAuth();
+  const { loading } = useAuth();
   if (loading) return <PageLoader />;
-  return isAuthenticated ? <HomePage /> : <AuthPage defaultMode="register" />;
+  return <HomePage />;
 }
 
 function ScrollToTop() {

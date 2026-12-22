@@ -1,10 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowRight, LogOut, LayoutDashboard, Search } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ArrowRight,
+  LogOut,
+  LayoutDashboard,
+  Search,
+  Download,
+} from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import Button from './Button';
 import CommandPalette from './CommandPalette';
+import Modal from './Modal';
 import { useAuth } from '../context/AuthContext';
+import usePwaInstall from '../hooks/usePwaInstall';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/home' },
@@ -20,6 +30,11 @@ export default function Navbar() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
   const { isAuthenticated, signOut } = useAuth();
+  const { isInstalled, promptAvailable, promptInstall } = usePwaInstall();
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
+  const isAppleMobile =
+    /iPhone|iPad|iPod/.test(window.navigator.userAgent) ||
+    (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
 
   // Close mobile menu when navigating
   useEffect(() => {
@@ -40,6 +55,19 @@ export default function Navbar() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  async function handleInstallClick() {
+    if (!promptAvailable) {
+      setInstallHelpOpen(true);
+      return;
+    }
+
+    try {
+      await promptInstall();
+    } catch {
+      setInstallHelpOpen(true);
+    }
+  }
 
   return (
     <>
@@ -81,6 +109,18 @@ export default function Navbar() {
               Ctrl K
             </kbd>
           </button>
+
+          {!isInstalled && (
+            <button
+              type="button"
+              onClick={handleInstallClick}
+              aria-label="Install CampusConnect AI"
+              title="Install app"
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-electric-500 hover:bg-electric-50 hover:text-electric-700 cursor-pointer"
+            >
+              <Download className="h-4 w-4" />
+            </button>
+          )}
 
           {isAuthenticated ? (
             <>
@@ -172,6 +212,18 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
+          {!isInstalled && (
+            <Button
+              variant="outline"
+              size="md"
+              className="mt-4 w-full"
+              onClick={handleInstallClick}
+            >
+              <Download className="h-4 w-4" />
+              Install CampusConnect AI
+            </Button>
+          )}
+
           {isAuthenticated ? (
             <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-4">
               <Button variant="primary" size="md" to="/dashboard">
@@ -195,6 +247,30 @@ export default function Navbar() {
       )}
     </header>
     <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+    <Modal
+      isOpen={installHelpOpen}
+      onClose={() => setInstallHelpOpen(false)}
+      title="Install CampusConnect AI"
+    >
+      {isAppleMobile ? (
+        <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-700">
+          <li>Open this page in Safari and tap the Share button.</li>
+          <li>Choose “Add to Home Screen”.</li>
+          <li>Tap “Add” to place CampusConnect AI on your Home Screen.</li>
+        </ol>
+      ) : (
+        <div className="space-y-3 text-sm text-slate-700">
+          <p>
+            In your browser menu, choose “Install app” or “Add to Home screen”. On desktop,
+            you can also use the install icon in the address bar when it appears.
+          </p>
+          <p>
+            On Android, open this page in Chrome and select “Install app” or “Add to Home screen”
+            from the browser menu.
+          </p>
+        </div>
+      )}
+    </Modal>
     </>
   );
 }

@@ -16,41 +16,44 @@ import SectionHeading from '../components/SectionHeading';
 const FEATURES_LIST = [
   {
     icon: Map,
-    badge: 'Stage 1 MVP · Live Preview',
-    title: 'AI Career Roadmaps',
+    badge: 'Available · Demo Mode',
+    available: true,
+    title: 'Career Roadmaps',
     description:
-      'Generate structured learning paths based on your career goal, current skill level, and weekly study hours—complete with milestone projects.',
+      'Explore structured roadmap previews based on your career goal, current skill level, and weekly study hours. Live AI generation requires the connected Gemini service.',
     highlights: [
       'Role-specific stages (Frontend, Backend, Data Analyst, AI/ML)',
       'Adjustable timelines for busy semester schedules',
       'Interactive milestone checklists inside your dashboard',
     ],
-    ctaLabel: 'Open AI Career Planner',
+    ctaLabel: 'Open Career Planner',
     ctaTo: '/ai-career',
   },
   {
     icon: FileText,
-    badge: 'Stage 1 MVP · Live Preview',
-    title: 'AI Resume Builder & Analyzer',
+    badge: 'Available · Demo Mode',
+    available: true,
+    title: 'Resume Builder & Analyzer',
     description:
-      'Build clean fresher resumes and check whether your project descriptions, skills, and summaries highlight measurable outcomes.',
+      'Build a fresher-friendly resume and get rule-based feedback on project descriptions, skills, and summaries.',
     highlights: [
       'Structured fresher-friendly resume form',
       'Actionable strength & improvement feedback',
-      'Prepared for Gemini Edge Function rewriting',
+      'AI rewriting requires the connected Gemini service',
     ],
     ctaLabel: 'Open Resume Tool in Dashboard',
     ctaTo: '/dashboard?tab=resume',
   },
   {
     icon: Briefcase,
-    badge: 'Stage 1 MVP · Live Preview',
+    badge: 'Available · Demo Mode',
+    available: true,
     title: 'Internship & Job Finder',
     description:
-      'Search and filter internships and fresher roles by work mode, location, and skill tags—and save listings to track your applications.',
+      'Search and filter clearly labeled sample listings by work mode, location, and skills. Saved listings stay in this browser in Demo Mode.',
     highlights: [
       'Fast search across roles, skills, and cities',
-      'One-click Save bookmarks synced to your account',
+      'One-click Save bookmarks stored in this browser',
       'Transparent sample labels until verified DB listings launch',
     ],
     ctaLabel: 'Browse Opportunities',
@@ -58,10 +61,11 @@ const FEATURES_LIST = [
   },
   {
     icon: MessageSquareCode,
-    badge: 'Stage 1 MVP · Live Preview',
-    title: 'AI Interview Preparation',
+    badge: 'Available · Demo Mode',
+    available: true,
+    title: 'Interview Preparation',
     description:
-      'Practice technical and HR behavioral questions for your target role and review structured coaching tips to sharpen your answers.',
+      'Practice technical and HR questions with structured, rule-based feedback. Personalized AI coaching requires the connected Gemini service.',
     highlights: [
       'Role-specific technical & STAR-method HR questions',
       'Guided hints before you write your response',
@@ -72,7 +76,8 @@ const FEATURES_LIST = [
   },
   {
     icon: Users,
-    badge: 'Stage 2 Growth Roadmap',
+    badge: 'Planned',
+    available: false,
     title: 'Student Community',
     description:
       'Connect with peers across engineering colleges and universities to exchange study plans, placement prep notes, and encouragement.',
@@ -81,12 +86,11 @@ const FEATURES_LIST = [
       'Moderated, spam-free campus channels',
       'Peer accountability groups',
     ],
-    ctaLabel: 'Join Early Build',
-    ctaTo: '/auth?mode=register',
   },
   {
     icon: FolderGit2,
-    badge: 'Stage 2 Growth Roadmap',
+    badge: 'Planned',
+    available: false,
     title: 'Project Collaboration',
     description:
       'Find student teammates across frontend, backend, and design to ship real portfolio projects and prepare for hackathons together.',
@@ -95,8 +99,6 @@ const FEATURES_LIST = [
       'Real-world capstone & hackathon project ideas',
       'GitHub portfolio guidance',
     ],
-    ctaLabel: 'Explore Roadmap',
-    ctaTo: '/about',
   },
 ];
 
@@ -117,8 +119,8 @@ export default function FeaturesPage() {
             Built step by step for real career readiness.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            We ship core career tools first (Stage 1 MVP) and expand into peer collaboration
-            (Stage 2) so every feature stays fast, focused, and reliable.
+            Try the current career tools in Demo Mode. Student community and project collaboration
+            are planned; this page shows what works today and what is coming later.
           </p>
         </div>
       </section>
@@ -128,7 +130,7 @@ export default function FeaturesPage() {
           <div className="grid gap-8 md:grid-cols-2">
             {FEATURES_LIST.map((feature) => {
               const Icon = feature.icon;
-              const isStageOne = feature.badge.includes('Stage 1');
+              const isAvailable = feature.available;
 
               return (
                 <article
@@ -142,7 +144,7 @@ export default function FeaturesPage() {
                       </div>
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                          isStageOne
+                          isAvailable
                             ? 'bg-emerald-50 text-emerald-700'
                             : 'bg-slate-100 text-slate-700'
                         }`}
@@ -172,10 +174,16 @@ export default function FeaturesPage() {
                   </div>
 
                   <div className="mt-7 border-t border-slate-100 pt-5">
-                    <Button variant={isStageOne ? 'primary' : 'outline'} size="sm" to={feature.ctaTo}>
-                      {feature.ctaLabel}
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
+                    {isAvailable ? (
+                      <Button variant="primary" size="sm" to={feature.ctaTo}>
+                        {feature.ctaLabel}
+                        <ArrowRight className="h-4 w-4" />
+                      </Button>
+                    ) : (
+                      <p className="text-sm font-medium text-slate-500">
+                        Planned for a future release
+                      </p>
+                    )}
                   </div>
                 </article>
               );

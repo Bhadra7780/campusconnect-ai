@@ -162,7 +162,7 @@ export const ROADMAP_PREVIEW_TRACKS = {
       {
         stage: 'Stage 3 · Job Ready',
         title: 'Deployment, Testing & Interview Prep',
-        skills: ['Form Validation', 'Accessibility (a11y)', 'Cloudflare Pages Deploy', 'JS Interview Q&A'],
+        skills: ['Form Validation', 'Accessibility (a11y)', 'GitHub Pages Deployment', 'JS Interview Q&A'],
         project: 'Ship a full-stack student dashboard connected to Supabase.',
         milestones: [
           'Deploy 2 live projects and link them on your resume',
@@ -494,11 +494,11 @@ export const HOME_FAQS = [
   {
     question: 'Is my resume and personal data safe?',
     answer:
-      'Security is built into the architecture from day one: API keys never live in browser code, private student records are protected by PostgreSQL Row Level Security (RLS), and your dashboard includes data export and deletion controls.',
+      'In Demo Mode, profile and saved data stay in this browser and are not shared across devices. With Supabase connected, private student records are protected by PostgreSQL Row Level Security (RLS). Never enter sensitive personal information in the demo.',
   },
   {
-    question: 'What is included in Stage 1 vs. Stage 2?',
+    question: 'Which features work now, and what is planned?',
     answer:
-      'Stage 1 focuses on core career readiness: Landing page, Auth, Profile & Dashboard, AI Career Roadmap, AI Resume Builder/Analyzer, Opportunities & Saved Bookmarks, and AI Interview Prep. Stage 2 adds Student Community, Project Teammates, Hackathons, and Skill Assessments.',
+      'Roadmap previews, resume tools, interview practice, sample opportunity search, and application tracking are available now. Demo Mode keeps data in this browser and uses sample listings and rule-based AI previews. Live accounts, synced data, Gemini AI, and verified job listings require Supabase setup. Student community and project collaboration are planned, not available yet.',
   },
 ];

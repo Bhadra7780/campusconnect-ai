@@ -37,40 +37,40 @@ import { useToast } from '../context/ToastContext';
 const FEATURE_CARDS = [
   {
     icon: Map,
-    title: 'AI Career Roadmaps',
-    stage: 'Stage 1 MVP',
+    title: 'Career Roadmaps',
+    stage: 'Demo Preview',
     description:
-      'Turn your target role, current skill level, and weekly study hours into a clear step-by-step learning plan with projects.',
+      'Explore a structured roadmap preview based on your target role, current skill level, and weekly study hours.',
     to: '/ai-career',
   },
   {
     icon: FileText,
-    title: 'AI Resume Builder & Analyzer',
-    stage: 'Stage 1 MVP',
+    title: 'Resume Builder & Analyzer',
+    stage: 'Demo Preview',
     description:
-      'Structure fresher-friendly resumes and get actionable suggestions to strengthen project descriptions and role keywords.',
+      'Build a fresher-friendly resume and get rule-based suggestions for stronger project descriptions and role keywords.',
     to: '/features',
   },
   {
     icon: Briefcase,
     title: 'Internship & Job Finder',
-    stage: 'Stage 1 MVP',
+    stage: 'Demo Preview',
     description:
-      'Filter internships and entry-level roles by location, work mode, and skills—and bookmark favorites to track applications.',
+      'Explore clearly labeled sample listings, filter by location and skills, and save bookmarks in this browser.',
     to: '/opportunities',
   },
   {
     icon: MessageSquareCode,
-    title: 'AI Interview Preparation',
-    stage: 'Stage 1 MVP',
+    title: 'Interview Preparation',
+    stage: 'Demo Preview',
     description:
-      'Practice role-specific technical and HR questions with structured feedback so you walk into campus placements prepared.',
+      'Practice role-specific technical and HR questions with structured, rule-based feedback.',
     to: '/features',
   },
   {
     icon: Users,
     title: 'Student Community',
-    stage: 'Stage 2 Growth',
+    stage: 'Planned',
     description:
       'Connect with engineering and college peers across campuses to share resources, interview experiences, and study goals.',
     to: '/features',
@@ -78,7 +78,7 @@ const FEATURE_CARDS = [
   {
     icon: FolderGit2,
     title: 'Project Collaboration',
-    stage: 'Stage 2 Growth',
+    stage: 'Planned',
     description:
       'Discover real portfolio project ideas, form balanced student teams, and ship work that stands out to recruiters.',
     to: '/features',
@@ -278,7 +278,7 @@ export default function HomePage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_CARDS.map((feature) => {
               const Icon = feature.icon;
-              const isStageOne = feature.stage.includes('Stage 1');
+              const isAvailable = feature.stage === 'Demo Preview';
               return (
                 <div
                   key={feature.title}
@@ -291,7 +291,7 @@ export default function HomePage() {
                       </div>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                          isStageOne
+                          isAvailable
                             ? 'bg-emerald-50 text-emerald-700'
                             : 'bg-slate-100 text-slate-600'
                         }`}
