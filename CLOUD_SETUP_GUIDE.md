@@ -37,7 +37,7 @@ For the published site, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as 
 
 *(This creates the application tables, including `contact_messages`, with Row Level Security enabled. The script is designed to be re-runnable; run this all-in-one script once, not the individual migrations as well.)*
 
-In Supabase **Authentication -> URL Configuration**, set the Site URL to `https://bhadra7780.github.io/campusconnect-ai/` and add that same URL to the redirect allow list. This is required for verification and password-reset links to return to the published app.
+In Supabase **Authentication -> URL Configuration**, set the Site URL to `https://bhadra7780.github.io/campusconnect-ai/` and add `https://bhadra7780.github.io/campusconnect-ai/**` to the redirect allow list. This lets verification and password-reset links return to app routes on the published site.
 
 ---
 

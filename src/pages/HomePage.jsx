@@ -94,9 +94,9 @@ const HOW_IT_WORKS = [
   },
   {
     step: '02',
-    title: 'Follow a Clear AI Plan',
+    title: 'Follow a Clear Career Plan',
     description:
-      'Generate a structured roadmap, build real projects, and refine your fresher resume with clear, practical feedback.',
+      'Explore a structured roadmap preview, build real projects, and improve your fresher resume with practical feedback.',
   },
   {
     step: '03',
@@ -197,8 +197,9 @@ export default function HomePage() {
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
                 CampusConnect AI helps college students, engineering learners, and freshers go from
-                classroom theory to career-ready—with personalized AI learning roadmaps, stronger
-                resumes, interview practice, and curated opportunities.
+                classroom learning to career-ready—with structured roadmap previews,
+                fresher-friendly resume tools, interview practice, and clearly labeled sample
+                opportunities.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -627,8 +628,8 @@ export default function HomePage() {
                 Ready to build your career roadmap?
               </h2>
               <p className="mt-3 text-base text-slate-300">
-                Explore sample opportunities, test your personalized career track, and join our
-                early student build.
+                Explore sample opportunities, preview a role-based career track, and try the
+                student tools.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
