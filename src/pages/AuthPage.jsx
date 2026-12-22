@@ -127,6 +127,30 @@ export default function AuthPage({ defaultMode = 'register' }) {
     setSearchParams({ mode: nextMode });
   }
 
+  function handleRegistrationKeyDown(event) {
+    if (
+      mode !== 'register' ||
+      event.key !== 'Enter' ||
+      event.nativeEvent.isComposing ||
+      !(event.target instanceof HTMLInputElement)
+    ) {
+      return;
+    }
+
+    const inputs = Array.from(
+      event.currentTarget.querySelectorAll('input:not([type="hidden"]):not([disabled])')
+    );
+    const currentIndex = inputs.indexOf(event.target);
+    const nextEmptyInput = inputs
+      .slice(currentIndex + 1)
+      .find((input) => input.value === '');
+
+    if (nextEmptyInput) {
+      event.preventDefault();
+      nextEmptyInput.focus();
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
@@ -405,6 +429,11 @@ export default function AuthPage({ defaultMode = 'register' }) {
                     ? 'Enter a strong new password for your student account.'
                     : 'Enter your registered email to receive a password reset link.'}
             </p>
+            {mode === 'register' && (
+              <p className="mt-2 text-xs text-slate-500">
+                Tip: Press Enter in a field to move to the next empty field.
+              </p>
+            )}
 
             {error && (
               <div
@@ -438,7 +467,12 @@ export default function AuthPage({ defaultMode = 'register' }) {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              onKeyDown={handleRegistrationKeyDown}
+              className="mt-5 space-y-4"
+              noValidate
+            >
               {mode === 'register' && (
                 <>
                   <div className="grid gap-4 sm:grid-cols-2">
