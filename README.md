@@ -1,44 +1,45 @@
 # CampusConnect AI
 
-**Tagline:** *Connect. Learn. Build. Get Hired.*
+CampusConnect AI is a career-readiness platform for college students and freshers, with tools to explore career paths, prepare applications, and practice interviews.
 
-CampusConnect AI is an AI-powered career and technology platform built for college students, engineering students, and freshers (India first, worldwide next).
+**Live demo:** [bhadra7780.github.io/campusconnect-ai](https://bhadra7780.github.io/campusconnect-ai/)
+
+## Features
+
+- Explore role-based career roadmaps, learning stages, skills, and project milestones.
+- Build a fresher-friendly resume and review it with rule-based feedback.
+- Search and filter sample internship and entry-level listings; save opportunities and track applications.
+- Practice role-specific interview questions with structured feedback.
+- Install the progressive web app on supported phones and desktop browsers.
+- Move through registration fields with Enter and keep track of your progress.
+
+> **Current status:** The public site runs in Demo Mode until Supabase is configured. Opportunity listings are clearly marked samples; demo accounts and saved data stay in the current browser. Live authentication, shared database features, Gemini-powered responses, and verified listings require backend setup. Community and project collaboration are planned, not available yet.
 
 ## Tech Stack
-- **Frontend:** React + Vite + JavaScript + Tailwind CSS + Lucide React Icons + React Router
-- **Backend & Database (Planned Stage):** Supabase (PostgreSQL, Auth, Row Level Security, Edge Functions)
-- **AI Engine (Planned Stage):** Google Gemini API called securely via Supabase Edge Functions
 
-## Local Development
+- **Frontend:** React 19, JavaScript, Vite, Tailwind CSS 4, React Router, and Lucide icons.
+- **Backend and database:** Supabase Auth and PostgreSQL with Row Level Security; configure using the [cloud setup guide](CLOUD_SETUP_GUIDE.md).
+- **AI integration:** Google Gemini through a Supabase Edge Function. Demo Mode uses local rule-based/sample responses until configured.
+- **Hosting and deployment:** GitHub Pages, deployed from `main` by GitHub Actions.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Start the development server:
-   ```bash
-   npm run dev
-   ```
-3. Build for production:
-   ```bash
-   npm run build
-   ```
+## How to Run
 
-## GitHub Pages Deployment
+Requires Node.js 20 or later and npm.
 
-The `main` branch is deployed automatically to GitHub Pages by `.github/workflows/deploy.yml`.
-The workflow can also be started manually from the repository's **Actions** tab. Enable GitHub
-Pages with **Settings → Pages → Build and deployment → GitHub Actions** before the first run.
+```bash
+git clone https://github.com/Bhadra7780/campusconnect-ai.git
+cd campusconnect-ai
+npm install
+npm run dev
+```
 
-The published frontend runs in Demo Mode unless the live backend is configured. Add public social
-links such as `VITE_LINKEDIN_URL` as repository Actions variables under **Settings → Secrets and
-variables → Actions → Variables**. To enable the live backend, also add `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY`. Configure the Supabase database,
-authentication redirect URLs, and `ai-career-assistant` Edge Function by following
-[`CLOUD_SETUP_GUIDE.md`](CLOUD_SETUP_GUIDE.md); set `GEMINI_API_KEY` only as a Supabase server
-secret, never as a GitHub variable or frontend build value.
+Open the local URL printed by Vite. To run the tests and create a production build:
 
-## Security Practices
-- Never commit `.env` files or API keys.
-- Private keys (`GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`) belong only on server-side Supabase Edge Functions.
-- User data isolation is enforced with PostgreSQL Row Level Security (RLS).
+```bash
+npm test
+npm run build
+```
+
+## Screenshots
+
+Try the [live demo](https://bhadra7780.github.io/campusconnect-ai/). Screenshots will be added here when real application screenshots are available.
